@@ -1,0 +1,230 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{49D3717B-F870-4B22-923D-9550991F3911}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Trailers</RootNamespace>
+    <AssemblyName>Trailers</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Common.Utils">
+      <HintPath>C:\Program Files\Team MediaPortal\MediaPortal\Common.Utils.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Core">
+      <HintPath>C:\Program Files\Team MediaPortal\MediaPortal\Core.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Cornerstone">
+      <HintPath>..\Externals\Cornerstone.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Databases">
+      <HintPath>C:\Program Files\Team MediaPortal\MediaPortal\Databases.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Dialogs">
+      <HintPath>C:\Program Files\Team MediaPortal\MediaPortal\plugins\Windows\Dialogs.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="MovingPictures">
+      <HintPath>..\Externals\MovingPictures.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="MP-TVSeries">
+      <HintPath>..\Externals\MP-TVSeries.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="MPEIPlugin">
+      <HintPath>..\Externals\MPEIPlugin.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="MyFilms">
+      <HintPath>..\Externals\MyFilms.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="OnlineVideos">
+      <HintPath>..\Externals\OnlineVideos.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="OnlineVideos.MediaPortal1">
+      <HintPath>..\Externals\OnlineVideos.MediaPortal1.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel.Web" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Utils">
+      <HintPath>C:\Program Files\Team MediaPortal\MediaPortal\Utils.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Configuration\MainConfig.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Configuration\MainConfig.Designer.cs">
+      <DependentUpon>MainConfig.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Configuration\Popups\AddPathPopup.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Configuration\Popups\AddPathPopup.designer.cs">
+      <DependentUpon>AddPathPopup.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Downloader\DataStructures\DownloadDetail.cs" />
+    <Compile Include="Downloader\DataStructures\Movie.cs" />
+    <Compile Include="Downloader\DataStructures\MovieInfo.cs" />
+    <Compile Include="Downloader\DataStructures\MovieTrailers.cs" />
+    <Compile Include="Downloader\DataStructures\Trailer.cs" />
+    <Compile Include="Downloader\Downloader.cs" />
+    <Compile Include="Downloader\IDownloader.cs" />
+    <Compile Include="Extensions\FileExtensions.cs" />
+    <Compile Include="Extensions\JsonExtensions.cs" />
+    <Compile Include="Extensions\StringExtensions.cs" />
+    <Compile Include="Extensions\XmlExtensions.cs" />
+    <Compile Include="FileLog.cs" />
+    <Compile Include="GUI\GUIBackgroundTask.cs" />
+    <Compile Include="GUI\GUIDialogMultiSelect.cs" />
+    <Compile Include="GUI\GUIDialogTrailers.cs" />
+    <Compile Include="GUI\GUITrailerListItem.cs" />
+    <Compile Include="GUI\GUIUtils.cs" />
+    <Compile Include="Player\LocalPlayer.cs" />
+    <Compile Include="Player\OnlinePlayer.cs" />
+    <Compile Include="PluginHandlers\MovingPicturesHandler.cs" />
+    <Compile Include="PluginHandlers\MPTVSeriesHandler.cs" />
+    <Compile Include="PluginHandlers\MyFilmsHandler.cs" />
+    <Compile Include="PluginHandlers\NetflixHandler.cs" />
+    <Compile Include="PluginHandlers\OnlineVideosHandler.cs" />
+    <Compile Include="PluginHandlers\ShowTimesHandler.cs" />
+    <Compile Include="PluginHandlers\TraktHandler.cs" />
+    <Compile Include="PluginHandlers\VideoInfoHandler.cs" />
+    <Compile Include="PluginSettings.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Providers\IProvider.cs" />
+    <Compile Include="Providers\Local\LocalTrailerProvider.cs" />
+    <Compile Include="Providers\MediaItem.cs" />
+    <Compile Include="Providers\OnlineSearch\OnlineVideoSearchProvider.cs" />
+    <Compile Include="Providers\TMDb\DataStructures\TMDbExternalId.cs" />
+    <Compile Include="Providers\TMDb\DataStructures\TMDbFindResult.cs" />
+    <Compile Include="Providers\TMDb\DataStructures\TMDbMovieSearch.cs" />
+    <Compile Include="Providers\TMDb\DataStructures\TMDbPage.cs" />
+    <Compile Include="Providers\TMDb\DataStructures\TMDbSearchResult.cs" />
+    <Compile Include="Providers\TMDb\DataStructures\TMDbShowSearch.cs" />
+    <Compile Include="Providers\TMDb\DataStructures\TMDbTrailers.cs" />
+    <Compile Include="Providers\TMDb\API\TMDbAPI.cs" />
+    <Compile Include="Providers\TMDb\DataStructures\TMDbTrailerResult.cs" />
+    <Compile Include="Providers\TMDb\TMDbCredentials.cs" />
+    <Compile Include="Providers\TMDb\TMDbTrailerProvider.cs" />
+    <Compile Include="Trailers.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Localisation\Translations.cs" />
+    <Compile Include="Utility.cs" />
+    <Compile Include="Web\WebGrabber.cs" />
+    <Compile Include="Web\WebUtils.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Localisation\XML\es.xml" />
+    <Content Include="Localisation\XML\et.xml" />
+    <Content Include="Localisation\XML\fi.xml" />
+    <Content Include="Localisation\XML\fr.xml" />
+    <Content Include="Localisation\XML\he.xml" />
+    <Content Include="Localisation\XML\hi.xml" />
+    <Content Include="Localisation\XML\hr.xml" />
+    <Content Include="Localisation\XML\hu.xml" />
+    <Content Include="Localisation\XML\id.xml" />
+    <Content Include="Localisation\XML\is.xml" />
+    <Content Include="Localisation\XML\it.xml" />
+    <Content Include="Localisation\XML\ko.xml" />
+    <Content Include="Localisation\XML\ku.xml" />
+    <Content Include="Localisation\XML\lt.xml" />
+    <Content Include="Localisation\XML\nb.xml" />
+    <Content Include="Localisation\XML\nl.xml" />
+    <Content Include="Localisation\XML\no.xml" />
+    <Content Include="Localisation\XML\pl.xml" />
+    <Content Include="Localisation\XML\pt-BR.xml" />
+    <Content Include="Localisation\XML\pt.xml" />
+    <Content Include="Localisation\XML\ro.xml" />
+    <Content Include="Localisation\XML\ru.xml" />
+    <Content Include="Localisation\XML\sk.xml" />
+    <Content Include="Localisation\XML\sl.xml" />
+    <Content Include="Localisation\XML\sr.xml" />
+    <Content Include="Localisation\XML\sv.xml" />
+    <Content Include="Localisation\XML\tr.xml" />
+    <Content Include="Localisation\XML\uk.xml" />
+    <Content Include="Localisation\XML\vi.xml" />
+    <Content Include="Localisation\XML\zh.xml" />
+    <EmbeddedResource Include="Configuration\MainConfig.resx">
+      <DependentUpon>MainConfig.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Configuration\Popups\AddPathPopup.resx">
+      <DependentUpon>AddPathPopup.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Images\icon_faded.png" />
+    <EmbeddedResource Include="Images\icon_normal.png" />
+    <None Include="Images\list-add.png" />
+    <None Include="Images\list-remove.png" />
+    <Content Include="Localisation\XML\bg.xml" />
+    <Content Include="Localisation\XML\ca.xml" />
+    <Content Include="Localisation\XML\cs.xml" />
+    <Content Include="Localisation\XML\da.xml" />
+    <Content Include="Localisation\XML\de.xml" />
+    <Content Include="Localisation\XML\el.xml" />
+    <Content Include="Localisation\XML\en-US.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>
