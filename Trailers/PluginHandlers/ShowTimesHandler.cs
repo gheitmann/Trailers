@@ -14,16 +14,21 @@ namespace Trailers.PluginHandlers
         {
             FileLog.Info("Getting selected movie information from ShowTimes.");
 
-            // check if we're in details view
-            isDetailsView = GUIWindowManager.GetWindow(GUIWindowManager.ActiveWindow).GetControl(24).IsVisible;            
+            // check if we're in details view; newer ShowTimes layouts only have a
+            // hidden placeholder for control 24 and some skins omit it entirely
+            GUIWindow window = GUIWindowManager.GetWindow(GUIWindowManager.ActiveWindow);
+            GUIControl detailsSwitch = window == null ? null : window.GetControl(24);
+            isDetailsView = detailsSwitch != null && detailsSwitch.IsVisible;
 
             // get title
             currentMediaItem = new MediaItem();
 
-            if (isDetailsView)
-                currentMediaItem.Title = GUIPropertyManager.GetProperty("#st_title").Trim();
-            else
-                currentMediaItem.Title = GUIPropertyManager.GetProperty("#selecteditem").Trim();
+            // ShowTimes publishes the selected movie in #st_title for both the
+            // facade and the details view; #selecteditem carries the day prefix
+            string title = GUIPropertyManager.GetProperty("#st_title").Trim();
+            if (string.IsNullOrEmpty(title))
+                title = GUIPropertyManager.GetProperty("#selecteditem").Trim();
+            currentMediaItem.Title = title;
 
             // clean the title
             currentMediaItem.Title = currentMediaItem.Title.Replace("3D", string.Empty).Trim();
@@ -39,7 +44,7 @@ namespace Trailers.PluginHandlers
 
             // get IMDb ID
             string imdbid = GUIPropertyManager.GetProperty("#st_imdb").Trim();
-            if (!string.IsNullOrEmpty(imdbid) && imdbid.Length == 9)
+            if (!string.IsNullOrEmpty(imdbid) && imdbid.Length >= 9)
                 currentMediaItem.IMDb = imdbid;
 
             // get TMDb ID

@@ -553,7 +553,8 @@ Click Next to continue or Cancel to exit Setup.</Value>
 
 
 It searches local trailers and online sources, it also has the capability to stream trailers with the help of the OnlineVideos plugin.</ExtensionDescription>
-    <VersionDescription>* Align with OnlineVideos changes
+    <VersionDescription>* ShowTimes: read the movie title from #st_title and handle skins without control 24
+* Accept 10-character IMDb IDs
 
 
 Note: Remember to start contributing to themoviedb.org, this is where all the online searches are coming from.</VersionDescription>
