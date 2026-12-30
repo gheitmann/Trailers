@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using MediaPortal.GUI.Library;
 using Trailers.Providers;
 
@@ -44,7 +45,7 @@ namespace Trailers.PluginHandlers
 
             // get IMDb ID
             string imdbid = GUIPropertyManager.GetProperty("#st_imdb").Trim();
-            if (!string.IsNullOrEmpty(imdbid) && imdbid.Length >= 9)
+            if (Regex.IsMatch(imdbid, @"^tt[0-9]{7,9}$"))
                 currentMediaItem.IMDb = imdbid;
 
             // get TMDb ID
